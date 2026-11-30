@@ -15,6 +15,7 @@ const bots = {
     "Baiduspider": "Baiduspider",
     "applebot": "apple",
     "asn:132203,45090": "Tencent",
+    "asn:14061": "DigitalOceanUnlabeled"
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
