@@ -7,15 +7,15 @@ export async function GET({ url, request }) {
         throw error(400, "no url");
     }
 
+    if(fetchingUrl.startsWith("https://media.discordapp.net") && (!request.headers.has("Referer") || !fetchingUrl.includes("hm"))) {
+        throw error(400, "This is not a discord image proxy!");
+    }
+
     const imageResponse = await fetch(new URL(fetchingUrl, "https://www.spigotmc.org/"), {
         headers: {
             "User-Agent": "Mozilla/5.0 (compatible; Speedgot-image-proxy/1.0.0; +https://speedgot.ajg0702.us) CFNetwork"
         }
     });
-
-    if(fetchingUrl.startsWith("https://media.discordapp.net") && (!request.headers.has("Referer") || !fetchingUrl.includes("hm"))) {
-        throw error(400, "This is not a discord image proxy!");
-    }
 
     if(!imageResponse.headers.get("content-type")?.startsWith("image/")) {
         console.warn("Non-image requested:", fetchingUrl, imageResponse.headers.get("content-type")+"", imageResponse.status, imageResponse.statusText);
