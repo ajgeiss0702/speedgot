@@ -14,6 +14,7 @@ const bots = {
     "DotBot": "DotBot",
     "Baiduspider": "Baiduspider",
     "applebot": "apple",
+    "Applebot": "apple",
     "asn:132203,45090": "Tencent",
 }
 
