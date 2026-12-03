@@ -9,3 +9,7 @@ Crawl-delay: 60
 User-Agent: Baiduspider
 Disallow: /resources/*/updates/*
 Crawl-delay: 60
+
+User-agent: MJ12bot
+Disallow: /resources/*/updates/*
+Crawl-delay: 60
