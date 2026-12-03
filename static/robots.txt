@@ -5,3 +5,7 @@ Disallow: /proxy/image
 User-Agent: Yandex
 Disallow: /resources/*/updates/*
 Crawl-delay: 60
+
+User-Agent: Baiduspider
+Disallow: /resources/*/updates/*
+Crawl-delay: 60
