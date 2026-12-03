@@ -6,6 +6,7 @@ const lastLocalBotRequest: {[key: string]: number} = {};
 
 // yandex is the reason I made this because it was spamming the crap out of the site, but I added the others for safety since the system already existed
 const bots = {
+    "facebook": "facebook",
     "yandex.com/bots": "yandex",
     "claude": "claude",
     "Claude": "claude",
@@ -15,7 +16,27 @@ const bots = {
     "Baiduspider": "Baiduspider",
     "applebot": "apple",
     "Applebot": "apple",
+    "amazon": "amazon",
+    "Amzn-SearchBot": "amazon",
     "asn:132203,45090": "Tencent",
+    "WP-Safe-Scanner": "WP-Safe-Scanner",
+    "sogou": "sogou",
+    "Semrush": "Semrush",
+    "Barkrowler": "Barkrowler",
+    "bing": "bing",
+    "dataforseo": "dataforseo",
+    "exa": "exa",
+    "perplexity": "perplexity",
+    "keenable": "keenable",
+    "internet-measurement": "internet-measurement",
+    "Ecommerce research feasibility": "Ecommerce research feasibility",
+    "WordPress.com": "wordpress",
+    "Palo Alto Networks": "PaloAlto",
+    "TrustedByPeople": "TrustedByPeople",
+    "Go-http": "Go-http",
+    "node": "node",
+    "Bun/": "bun",
+    "python-": "python",
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
