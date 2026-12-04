@@ -6,8 +6,8 @@ let first = true;
 const lastLocalBotRequest: {[key: string]: {lastRequest: number, lastUrl?: string | null}} = {};
 
 const bots = {
-    "facebook": "facebook",
     "yandex.com/bots": "yandex",
+    "facebook": "facebook",
     "claude": "claude",
     "Claude": "claude",
     "MJ12": "mj12",
