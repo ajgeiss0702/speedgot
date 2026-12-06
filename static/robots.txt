@@ -1,19 +1,23 @@
 User-agent: *
 Crawl-delay: 60
-Disallow: /proxy/image
+Disallow: /proxy/*
 
 User-Agent: Yandex
 Disallow: /resources/*/updates/*
+Disallow: /proxy/*
 Crawl-delay: 60
 
 User-Agent: Baiduspider
 Disallow: /resources/*/updates/*
+Disallow: /proxy/*
 Crawl-delay: 60
 
 User-agent: MJ12bot
 Disallow: /resources/*/updates/*
+Disallow: /proxy/*
 Crawl-delay: 60
 
 User-agent: dotbot
 Disallow: /resources/*/updates/*
+Disallow: /proxy/*
 Crawl-delay: 60
