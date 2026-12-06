@@ -33,6 +33,20 @@ const bots = {
     "WordPress.com": "wordpress",
     "Palo Alto Networks": "PaloAlto",
     "TrustedByPeople": "TrustedByPeople",
+    "techleads": "techleads",
+    "veskon": "veskon",
+    "webatla": "webatla",
+    "Thinkers/": "Thinkers",
+    "webtuner": "webtuner",
+    "bytedance": "bytedance",
+    "wpbot": "wpbot",
+    "url-classification.io": "url-classification.io",
+    "Dataprovider.com": "Dataprovider.com",
+    "halomelette": "halomelette",
+    "WordPress/": "WordPress",
+    "ShapBot/": "ShapBot",
+    "scrapy": "scrapy",
+    "example.com": "example.com",
     "Go-http": "Go-http",
     "node": "node",
     "Bun/": "bun",
@@ -75,7 +89,11 @@ export async function limitBots(event: RequestEvent) {
     if(!ua) throw error(400, "User agent is required! If you are a bot, make sure to include either a link to contact info, or directly include contact info in the user-agent, so that I can contact you if your bot is misbehaving, instead of me just blocking you.");
 
     async function limit(bot: string) {
-        const urlStr = event.url.toString();
+        const urlStr = (() => {
+            const parts = event.url.toString().split(event.url.host);
+            parts.shift();
+            return parts.join(event.url.host);
+        })();
         if(lastLocalBotRequest[bot] === undefined) {
             lastLocalBotRequest[bot] = { lastRequest: 0 };
         } else {
