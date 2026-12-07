@@ -12,9 +12,9 @@
 <h1>Welcome!</h1>
 <br>
 
-This website was made in order to not have to deal with the annoying "Checking your browser" message that spigot has on.<br>
+This website was made to be hopefully faster than Spigot.<br>
 <br>
-Most data is fetched using SpiGet, so it might be a few minutes behind.
+Most data is fetched using SpiGet, so it might be a bit minutes behind.
 <br>
 <br>
 <br>
