@@ -26,7 +26,8 @@
             console.warn("Slug (" + slug + ") does not contain a dot! Might be invalid");
         }
 
-        resourceCount = fetch("/proxy/image?url=" + encodeURIComponent("https://api.spigotmc.org/simple/0.2/index.php?action=getAuthor&id=" + data.user.id)).then(r => r.json());
+        resourceCount = fetch("/proxy/spigotApi?action=getAuthor&id=" + encodeURIComponent(data.user.id))
+            .then(r => r.json());
     })
 </script>
 <style>
