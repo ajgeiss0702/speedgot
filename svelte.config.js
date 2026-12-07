@@ -12,6 +12,7 @@ const config = {
 			routes: {
 				include: [
 					"/proxy/image",
+					"/proxy/spigotApi",
 					"/resources/*",
 					"/test",
 					"/users/*",
