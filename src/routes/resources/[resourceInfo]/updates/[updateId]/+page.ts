@@ -46,3 +46,5 @@ export async function load({params}: LoadEvent) {
 
     return updateInfo;
 }
+
+export const ssr = false;
