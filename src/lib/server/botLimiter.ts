@@ -19,6 +19,7 @@ const bots = {
     "amazon": "amazon",
     "Amzn-SearchBot": "amazon",
     "asn:132203,45090": "Tencent",
+    "sec-ch-ua-v:150.0.7850.0": "Obfuscated Chrome150", // bot that spams the site from hundreds of ip addresses occasionally
     "WP-Safe-Scanner": "WP-Safe-Scanner",
     "sogou": "sogou",
     "Semrush": "Semrush",
@@ -59,7 +60,8 @@ const SAME_URL_CRAWL_DELAY = 30 * 60e3;
 // Hoisted so we don't re-parse/rebuild these on every request.
 type ParsedBotEntry =
     | { type: "ua", match: string, bot: string }
-    | { type: "asn", asns: Set<number>, bot: string };
+    | { type: "asn", asns: Set<number>, bot: string }
+    | { type: "sec-ch-ua-v", match: string, bot: string };
 
 const botEntries: ParsedBotEntry[] = Object.entries(bots).map(([key, bot]) => {
     if(key.startsWith("asn:")) {
@@ -68,6 +70,13 @@ const botEntries: ParsedBotEntry[] = Object.entries(bots).map(([key, bot]) => {
             asns: new Set(key.substring("asn:".length).split(",").map(Number)),
             bot
         };
+    }
+    if(key.startsWith("sec-ch-ua-v:")) {
+        return {
+            type: "sec-ch-ua-v",
+            match: key.substring("sec-ch-ua-v:".length),
+            bot
+        }
     }
     return { type: "ua", match: key, bot };
 });
@@ -147,13 +156,17 @@ export async function limitBots(event: RequestEvent) {
         }
     }
     const asn: number | undefined = event.platform?.cf?.asn;
+    const secChUaVersions = event.request.headers.get("sec-ch-ua-full-version-list");
     for (const entry of botEntries) {
         if(entry.type === "ua") {
             if(ua.includes(entry.match)) {
                 await limit(entry.bot);
                 return;
             }
-        } else if(asn !== undefined && entry.asns.has(asn)) {
+        } else if(entry.type === "asn" && asn !== undefined && entry.asns.has(asn)) {
+            await limit(entry.bot);
+            return;
+        } else if(entry.type === "sec-ch-ua-v" && secChUaVersions && secChUaVersions.includes(entry.match)) {
             await limit(entry.bot);
             return;
         }
