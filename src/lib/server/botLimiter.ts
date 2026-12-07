@@ -108,10 +108,10 @@ export async function limitBots(event: RequestEvent) {
         } else {
             // check local before d1 to save d1 reads for when its being super spammy
             if(Date.now() - lastLocalBotRequest[bot].lastRequest < CRAWL_DELAY) {
-                throw error(429, "You are sending too many requests! Please respect the crawl-delay. If you are not a bot, contact support@whenplane.com");
+                throw error(429, "You are sending too many requests! Please respect the crawl-delay. If you are not a bot, contact aj@ajg0702.us");
             }
             if(!isAPI && urlStr === lastLocalBotRequest[bot].lastUrl && Date.now() - lastLocalBotRequest[bot].lastRequest < SAME_URL_CRAWL_DELAY) {
-                throw error(429, "You already crawled this url recently! If you are not a bot, contact support@whenplane.com");
+                throw error(429, "You already crawled this url recently! If you are not a bot, contact aj@ajg0702.us");
             }
         }
         const lastD1BotRequestRow = (db && await retryD1(() =>
@@ -127,10 +127,10 @@ export async function limitBots(event: RequestEvent) {
         const distance = Date.now() - lastBotRequest;
         if(distance < CRAWL_DELAY) {
             console.debug(commas(distance) + `ms since the last ${bot} request (from d1), blocking`)
-            throw error(429, "You are sending too many requests! Please respect the crawl-delay. If you are not a bot, contact support@whenplane.com")
+            throw error(429, "You are sending too many requests! Please respect the crawl-delay. If you are not a bot, contact aj@ajg0702.us")
         } else if(!isAPI && urlStr === lastD1BotRequestRow.lastUrl && distance < SAME_URL_CRAWL_DELAY) {
             console.debug(commas(distance) + `ms since the last ${bot} ${urlStr} request (from d1), blocking`)
-            throw error(429, "You already crawled this url recently! If you are not a bot, contact support@whenplane.com")
+            throw error(429, "You already crawled this url recently! If you are not a bot, contact aj@ajg0702.us")
         } else {
             lastLocalBotRequest[bot].lastRequest = Date.now();
             lastLocalBotRequest[bot].lastUrl = urlStr;
