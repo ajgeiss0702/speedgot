@@ -20,8 +20,8 @@ export const handle: Handle = async ({ event, resolve }) => {
         const res = await event.platform.env.ASSETS.fetch(assetUrl)
 
         return new Response((await res.text())
-            .replaceAll("./_app/", "/_app/")
-            .replaceAll("base: new URL(\".\", location).pathname.slice(0, -1)", "base: \"/\""), {
+            .replaceAll("./", "/")
+            .replaceAll("base: new URL(\".\", location).pathname.slice(0, -1)", "base: \"\""), {
             status: 200,
             headers: {
                 'content-type': 'text/html; charset=utf-8',
