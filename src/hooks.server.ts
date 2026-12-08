@@ -19,7 +19,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
         const res = await event.platform.env.ASSETS.fetch(assetUrl)
 
-        return new Response(res.body, {
+        return new Response((await res.text()).replaceAll("./_app/", "/_app/"), {
             status: 200,
             headers: {
                 'content-type': 'text/html; charset=utf-8',
