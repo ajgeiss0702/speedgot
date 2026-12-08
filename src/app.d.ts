@@ -12,6 +12,7 @@ declare global {
             env?: {
                 PAGES_REQUESTS?: AnalyticsEngineDataset;
                 DB: D1Database;
+                ASSETS: Fetcher;
             },
             context?: {
                 /**

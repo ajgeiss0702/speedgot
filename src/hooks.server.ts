@@ -5,6 +5,29 @@ import {limitBots} from "$lib/server/botLimiter";
 export const handle: Handle = async ({ event, resolve }) => {
     await limitBots(event);
     const ua = event.request.headers.get("user-agent");
+
+    if(
+        !event.isDataRequest &&
+        !event.isSubRequest &&
+        !event.isRemoteRequest &&
+        !event.cookies.get("rr-v") &&
+        !ua?.includes("compatible;") &&
+        !ua?.includes("+http") &&
+        event.platform?.env?.ASSETS
+    ) {
+        const assetUrl = new URL('/pre', event.url);
+
+        const res = await event.platform.env.ASSETS.fetch(assetUrl)
+
+        return new Response(res.body, {
+            status: 200,
+            headers: {
+                'content-type': 'text/html; charset=utf-8',
+                'cache-control': 'no-store'
+            }
+        });
+    }
+
     const asn: number | undefined = event.platform?.cf?.asn;
 
     const response = await resolve(event);
