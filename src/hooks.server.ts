@@ -3,7 +3,6 @@ import {dev} from "$app/environment";
 import {limitBots} from "$lib/server/botLimiter";
 
 export const handle: Handle = async ({ event, resolve }) => {
-    await limitBots(event);
     const ua = event.request.headers.get("user-agent");
 
     if(
@@ -11,9 +10,8 @@ export const handle: Handle = async ({ event, resolve }) => {
         !event.isSubRequest &&
         !event.isRemoteRequest &&
         !event.cookies.get("rr-v") &&
-        !ua?.includes("compatible;") &&
-        !ua?.includes("+http") &&
-        event.platform?.env?.ASSETS
+        event.platform?.env?.ASSETS &&
+        event.platform.cf?.verifiedBotCategory !== "Search Engine Crawler"
     ) {
         const assetUrl = new URL('/pre', event.url);
 
@@ -29,6 +27,7 @@ export const handle: Handle = async ({ event, resolve }) => {
             }
         });
     }
+    await limitBots(event);
 
     const asn: number | undefined = event.platform?.cf?.asn;
 
